@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レストラン一覧</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+    }
+    .map-area {
+      background-color: #e9ecef;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #6c757d;
+    }
+    .restaurant-card {
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+  </style>
+  <script>
+    $(function() {
+      let params = new URLSearchParams(window.location.search);
+      let username = params.get("username");
+      if(username) {
+        $("#welcome").text(username + " さん、ようこそ！");
+      } else {
+        $("#welcome").text("ゲスト さん、ようこそ！");
+      }
+    })
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <nav class="navbar navbar-light bg-light sticky-top shadow-sm">
+    <div class="container-fluid">
+      <span class="navbar-brand">CSCEats</span>
+      <div class="me-3">
+        <a id="welcome"></a>
+        <button class="btn btn-light border-0 dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+          👤
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end me-3" aria-labelledby="userMenuButton">
+          <li><a class="dropdown-item" href="restaurant/new.html?username=ゲスト">レストラン追加依頼</a></li>
+          <li><a class="dropdown-item" href="restaurant/edit.html?username=ゲスト">レストラン編集依頼</a></li>
+          <li><a class="dropdown-item" href="profile.html?username=ゲスト">プロフィール確認</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="logout.html">ログアウト</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row" style="height: calc(100vh - 56px);">
+      
+      <!-- 左：地図エリア -->
+      <div class="col-md-6 map-area d-none d-md-flex">
+        [地図エリア]
+      </div>
+
+      <!-- 右：検索 + 一覧 -->
+      <div class="col-12 col-md-6 p-3 overflow-auto">
+        <!-- 検索フォーム -->
+        <form class="d-flex mb-3">
+          <input class="form-control me-2" type="search" placeholder="レストランを検索" aria-label="検索">
+          <button class="btn btn-outline-primary" type="submit">検索</button>
+        </form>
+
+        <!-- 並び替え -->
+        <div class="mb-3">
+          <label class="me-2">並び替え:</label>
+          <select class="form-select w-auto d-inline">
+            <option>人気順</option>
+            <option>近い順</option>
+            <option>レビュー数順</option>
+          </select>
+        </div>
+
+        <!-- レストラン一覧 -->
+        <div id="restaurant-list">
+          <div class="restaurant-card">
+            <a href="detail.html" class="text-decoration-none">
+              <h5>レストランA</h5>
+              <p class="mb-0 text-muted">人気の和食店。レビュー数: 120</p>
+            </a>
+          </div>
+          <div class="restaurant-card">
+            <a href="detail.html" class="text-decoration-none">
+              <h5>レストランB</h5>
+              <p class="mb-0 text-muted">おしゃれなカフェ。レビュー数: 45</p>
+            </a>
+          </div>
+          <div class="restaurant-card">
+            <a href="detail.html" class="text-decoration-none">
+              <h5>レストランC</h5>
+              <p class="mb-0 text-muted">本格イタリアン。レビュー数: 200</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- 次のページボタン -->
+        <div class="text-center mt-3">
+          <button class="btn btn-outline-secondary">次の20件</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

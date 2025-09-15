@@ -1,0 +1,9 @@
+.error {
+  color: red;
+  font-size: 0.9em;
+}
+    
+.input_error {
+  border: 2px solid red;
+  background-color: #ffecec;
+}
